@@ -415,12 +415,12 @@ const WIDE={straight:1,hook:1,overhand:1,high:1,upper:1};
 
 /* ---------- state ---------- */
 const ROSTER=[
-  {name:'강태산',cls:'미들급',ht:185,wt:84,rc:190,rec:'18-3-0',nick:'THE MOUNTAIN',style:'올라운더',desc:'타격과 레슬링 모두 고르게 잘하는 균형형. 어떤 상대에게도 무난해요.',skin:0xc4936e,shorts:0xb3261e,hair:0x16120f,face:'A',st:{pw:78,sp:79,ca:76,gr:72}},
-  {name:'블라드 코렌',cls:'라이트헤비급',ht:190,wt:93,rc:193,rec:'22-4-0',nick:'THE BEAR',style:'레슬러',desc:'묵직한 펀치와 테이크다운이 무기. 그라운드로 끌고 가면 강해요.',skin:0xdcb096,shorts:0x1f4fb3,hair:0x5a4630,body:'brute',st:{pw:84,sp:62,ca:72,gr:90}},
-  {name:'하비에르 로하스',cls:'라이트급',ht:180,wt:70,rc:188,rec:'15-2-0',nick:'EL RAYO',style:'킥복서',desc:'빠른 발과 킥. 거리를 두고 쌓아가는 스타일이에요.',skin:0xa8724f,shorts:0xe3a21a,hair:0x120d0a,face:'B',st:{pw:66,sp:91,ca:80,gr:56}},
-  {name:'오카다 렌',cls:'웰터급',ht:178,wt:77,rc:183,rec:'19-5-1',nick:'RONIN',style:'주짓수',desc:'서브미션 장인. 타격은 약하지만 바닥에서는 가장 위험해요.',skin:0xd9b38c,shorts:0x2f9e57,hair:0x0f0f12,face:'A',st:{pw:60,sp:74,ca:86,gr:96}},
-  {name:'말릭 오웬스',cls:'라이트헤비급',ht:183,wt:93,rc:196,rec:'14-3-0',nick:'THE HAMMER',style:'파워 펀처',desc:'한 방이면 끝. 대신 스태미나가 빨리 떨어져요.',skin:0x6b4423,shorts:0x7d3cc4,hair:0x0a0806,face:'A',st:{pw:96,sp:66,ca:62,gr:62}},
-  {name:'에릭 룬드',cls:'헤비급',ht:192,wt:106,rc:198,rec:'20-6-0',nick:'VIKING',style:'탱크',desc:'지치지 않는 체력과 압박. 5분 내내 같은 속도로 몰아붙여요.',skin:0xe8c4a8,shorts:0x2aa7b8,hair:0xb08a4a,face:'B',st:{pw:76,sp:63,ca:93,gr:76}}
+  {name:'강태산',cls:'미들급',ht:185,wt:84,rc:190,rec:'18-3-0',nick:'THE MOUNTAIN',style:'올라운더',desc:'타격과 레슬링 모두 고르게 잘하는 균형형. 어떤 상대에게도 무난해요.',skin:0xc4936e,shorts:0xb3261e,hair:0x16120f,face:'A',st:{pw:78,sp:77,ca:76,gr:72}},
+  {name:'블라드 코렌',cls:'라이트헤비급',ht:190,wt:93,rc:193,rec:'22-4-0',nick:'THE BEAR',style:'레슬러',desc:'묵직한 펀치와 테이크다운이 무기. 그라운드로 끌고 가면 강해요.',skin:0xdcb096,shorts:0x1f4fb3,hair:0x5a4630,body:'brute',st:{pw:88,sp:65,ca:80,gr:95}},
+  {name:'하비에르 로하스',cls:'라이트급',ht:180,wt:70,rc:188,rec:'15-2-0',nick:'EL RAYO',style:'킥복서',desc:'빠른 발과 킥. 거리를 두고 쌓아가는 스타일이에요.',skin:0xa8724f,shorts:0xe3a21a,hair:0x120d0a,face:'B',st:{pw:61,sp:84,ca:78,gr:56}},
+  {name:'오카다 렌',cls:'웰터급',ht:178,wt:77,rc:183,rec:'19-5-1',nick:'RONIN',style:'주짓수',desc:'서브미션 장인. 타격은 약하지만 바닥에서는 가장 위험해요.',skin:0xd9b38c,shorts:0x2f9e57,hair:0x0f0f12,face:'A',st:{pw:71,sp:80,ca:94,gr:98}},
+  {name:'말릭 오웬스',cls:'라이트헤비급',ht:183,wt:93,rc:196,rec:'14-3-0',nick:'THE HAMMER',style:'파워 펀처',desc:'한 방이면 끝. 대신 스태미나가 빨리 떨어져요.',skin:0x6b4423,shorts:0x7d3cc4,hair:0x0a0806,face:'A',st:{pw:85,sp:65,ca:62,gr:62}},
+  {name:'에릭 룬드',cls:'헤비급',ht:192,wt:106,rc:198,rec:'20-6-0',nick:'VIKING',style:'탱크',desc:'지치지 않는 체력과 압박. 5분 내내 같은 속도로 몰아붙여요.',skin:0xe8c4a8,shorts:0x2aa7b8,hair:0xb08a4a,face:'B',st:{pw:78,sp:64,ca:93,gr:76}}
 ];
 const ALT_SHORTS=0xeeeeee;
 const CFG=[Object.assign({fid:0},ROSTER[0]),Object.assign({fid:1},ROSTER[1])];
@@ -1122,17 +1122,28 @@ const AIL={easy:{n:'초급',think:[.85,.7],atk:.26,def:.45,td:.02,spr:.2,jc:.04,
 const isAI=f=>NET.mode==='off'&&f.i!==ME;
 let AI_LV='normal'; try{ const v=localStorage.getItem('wfc_ai'); if(AIL[v]) AI_LV=v; }catch(e){}
 const AL=()=>AIL[AI_LV];
+/* fighting styles: how each kind of fighter likes to win */
+const KICKS={calf:1,low:1,high:1}, POWER={straight:1,hook:1,upper:1,overhand:1};
+const SAI={
+  '올라운더':{want:1,think:1,atk:1,td:1,back:1,combo:1,sub:1,w:{}},
+  '킥복서':{want:1.1,think:.95,atk:1.05,td:.35,back:1.25,combo:1.1,sub:.7,w:{calf:2.2,low:2.2,high:2.4,jab:1.25,ljabR:1.4,hook:.7,upper:.6,overhand:.6}},
+  '레슬러':{want:.88,think:1,atk:.95,td:1.05,shoot:.65,back:.8,combo:.9,sub:.9,w:{calf:.5,low:.5,high:.3,hook:1.3,upper:1.3}},
+  '주짓수':{want:.95,think:1.05,atk:.9,td:1.0,shoot:.5,back:1,combo:.8,sub:2.2,w:{high:.5,low:.8,overhand:.6}},
+  '파워 펀처':{want:.94,think:1.2,atk:1,td:.5,back:.85,combo:.8,sub:.7,w:{jab:.55,onetwo:.8,ljabR:.6,straight:1.5,hook:2.0,upper:1.7,overhand:2.2,calf:.5,low:.6,high:.4}},
+  '탱크':{want:.9,think:.95,atk:1.08,td:1.1,back:.75,combo:1.35,sub:1,w:{bodyjc:1.8,hook:1.4,upper:1.3,low:1.2}}};
+const SA=f=>SAI[(ROSTER[CFG[f.i].fid]||{}).style]||SAI['올라운더'];
 function setAILevel(v){ if(!AIL[v]) return; AI_LV=v; try{ localStorage.setItem('wfc_ai',v); }catch(e){} document.querySelectorAll('#diffBox button').forEach(b=>b.classList.toggle('on',b.dataset.lv===v)); }
 function aiUpdate(dt){
   if(NET.mode!=='off') return;
-  const me=F[1],op=F[0];
+  const me=F[1],op=F[0], sa=SA(me);
   if(TDA) return;
   if(G){ aiGround(dt); return; }
   if(op.state==='down'){ me.input.x=me.input.z=0; if(ai.pounceAt==null) ai.pounceAt=.6+Math.random()*.6; if(op.t>=ai.pounceAt){ ai.pounceAt=99; pounce(me); } return; } else ai.pounceAt=null;
   const d=dist();
   if(op.state==='move'&&!op.seen){ op.seen=true;
-    if(op.move.td){ if(Math.random()<AL().spr) me.sprawl=true; }
-    else if(AL().back&&!JABS[op.mid]&&d<op.move.range+.35&&me.state==='stand'&&Math.random()<AL().back){ ai.backT=op.move.start*op.fat+op.move.active+.12; ai.guardT=0; }
+    if(op.move.td){ if(Math.random()<AL().spr*(1-Math.max(0,ST(op,'gr'))*1.6)) me.sprawl=true; }
+    else if(sa.shoot&&d<1.75*SC&&me.state==='stand'&&me.stam>30&&!JABS[op.mid]&&Math.random()<sa.shoot){ startMove(me,'td'); }
+    else if(AL().back&&!JABS[op.mid]&&d<op.move.range+.35&&me.state==='stand'&&Math.random()<AL().back*sa.back){ ai.backT=op.move.start*op.fat+op.move.active+.12; ai.guardT=0; }
     else if(JABS[op.mid]&&d<op.move.range+.2&&me.state==='stand'&&Math.random()<AL().jc){ startMove(me,'jcounter'); }
     else if(d<op.move.range+.3){ const r=Math.random(); if(WIDE[op.mid]&&r<.22*AL().def) ai.weaveIn=op.move.start*op.fat*.55; else if(r<.42*AL().def) ai.guardT=.45; } }
   if(ai.weaveIn>0){ ai.weaveIn-=dt; if(ai.weaveIn<=0){ ai.weaveIn=0; startWeave(me); } }
@@ -1143,27 +1154,27 @@ function aiUpdate(dt){
   if(AL().read&&!tiredAI&&op.state==='stand'&&ai.backT<=0){ const opR=Math.max(MOVES.straight.range,MOVES.low.range); if(d<opR+.15&&d>opR-.5&&me.stam>me.stamMax*.5&&Math.random()<dt*1.5) ai.think=Math.min(ai.think,.05); }
   if(op.state==='move'&&op.whiff&&me.state==='stand'){ if(!ai.punTried){ ai.punTried=true; if(Math.random()<AL().pun){ ai.think=0; ai.forceAtk=true; } } } else if(op.state!=='move') ai.punTried=false;
   ai.think-=dt;
-  if(ai.think<=0){ ai.think=AL().think[0]+Math.random()*AL().think[1]; ai.want=(.92+Math.random()*.8)*SC; ai.strafe=Math.random()<.2?(Math.random()<.5?-1:1):0;
+  if(ai.think<=0){ ai.think=(AL().think[0]+Math.random()*AL().think[1])*sa.think; ai.want=(.92+Math.random()*.8)*SC*sa.want; ai.strafe=Math.random()<.2?(Math.random()<.5?-1:1):0;
     if(me.state==='stand'&&ai.guardT<=0&&canBeHit(op)){
       const r=ai.forceAtk?.1:Math.random(); ai.forceAtk=false;
-      if(d<1.6*SC&&r<AL().td&&me.stam>30&&game.time<292) startMove(me,'td');
-      else if(r<AL().atk&&me.stam>me.stamMax*.35){ let tot=0; const c=[]; for(const id in WEIGHTS){ const mv=MOVES[id]; const w=WEIGHTS[id]*(id==='bodyjc'&&op.guard?3:1); if(mv.range>=d-.05&&me.stam>mv.stam){ c.push([id,w]); tot+=w; } }
-        if(c.length){ let x=Math.random()*tot; for(const [id,w] of c){ x-=w; if(x<=0){ let pick=id; if(id==='jab') pick=pickQ(me); else if(id==='low'||id==='calf') pick=pickD(me); else if(id==='straight') pick=pickW(me); if(AL().adv&&Math.random()<AL().adv&&MOVES[pick].cd&&d>MOVES[pick].cd[0]+.05){ me.stepK='fwd'; me.input.x=1; } startMove(me,pick); const cb=AL().combo||.4; if(pick==='jab'&&Math.random()<cb) me.buf='straight'; else if(AL().combo&&(pick==='straight'||pick==='onetwo')&&Math.random()<cb*.55) me.buf='hook'; else if(AL().combo&&pick==='hook'&&Math.random()<cb*.35) me.buf='low'; break; } } } }
+      if(d<1.6*SC&&r<AL().td*sa.td&&me.stam>30&&game.time<292) startMove(me,'td');
+      else if(r<Math.min(.97,AL().atk*sa.atk)&&me.stam>me.stamMax*.35){ let tot=0; const c=[]; for(const id in WEIGHTS){ const mv=MOVES[id]; const w=WEIGHTS[id]*(sa.w[id]||1)*(id==='bodyjc'&&op.guard?3:1); if(mv.range>=d-.05&&me.stam>mv.stam){ c.push([id,w]); tot+=w; } }
+        if(c.length){ let x=Math.random()*tot; for(const [id,w] of c){ x-=w; if(x<=0){ let pick=id; if(id==='jab') pick=pickQ(me); else if(id==='low'||id==='calf') pick=pickD(me); else if(id==='straight') pick=pickW(me); if(AL().adv&&Math.random()<AL().adv&&MOVES[pick].cd&&d>MOVES[pick].cd[0]+.05){ me.stepK='fwd'; me.input.x=1; } startMove(me,pick); const cb=Math.min(.95,(AL().combo||.4)*sa.combo); if(pick==='jab'&&Math.random()<cb) me.buf='straight'; else if(AL().combo&&(pick==='straight'||pick==='onetwo')&&Math.random()<cb*.55) me.buf='hook'; else if(AL().combo&&pick==='hook'&&Math.random()<cb*.35) me.buf='low'; break; } } } }
     } }
 }
 function aiGround(dt){
-  const me=F[1],g=G; me.input.x=me.input.z=0;
+  const me=F[1],g=G, sa=SA(me); me.input.x=me.input.z=0;
   if(g.sub) return;
   ai.coverT-=dt; me.guard=g.bot===me&&ai.coverT>0;
   ai.gThink-=dt; if(ai.gThink>0||me.gAct) return; ai.gThink=AL().gnd+Math.random()*.8;
   const r=Math.random();
   if(g.top===me){
-    if(g.pos==='mount'&&r<.28) groundAction(me,'armbar');
-    else if(g.pos==='back'&&r<.42) groundAction(me,'choke');
+    if(g.pos==='mount'&&r<.28*sa.sub) groundAction(me,'armbar');
+    else if(g.pos==='back'&&r<Math.min(.8,.42*sa.sub)) groundAction(me,'choke');
     else if(g.pos!=='back'&&r<.5&&r>.28) groundAction(me,'advance');
     else groundAction(me,'pound');
   } else {
-    if(r<(AL().esc||.38)) groundAction(me,'escape'); else if(g.pos==='guard'&&r<.43&&me.stam>40) groundAction(me,'armbar'); else ai.coverT=.7;
+    if(r<(AL().esc||.38)) groundAction(me,'escape'); else if(g.pos==='guard'&&r<(AL().esc||.38)+.05*sa.sub*sa.sub&&me.stam>40) groundAction(me,'armbar'); else ai.coverT=.7;
   }
 }
 
